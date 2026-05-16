@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080'
 
 const DEFAULT_CODE = `public class UserController {
     public String getUser(String id) {
@@ -30,7 +31,7 @@ function App() {
     setError(null)
 
     try {
-      const response = await fetch('http://localhost:8080/api/v1/reviews', {
+      const response = await fetch(`${API_URL}/api/v1/reviews`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
